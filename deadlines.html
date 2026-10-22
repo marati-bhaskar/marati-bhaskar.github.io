@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Upcoming submission deadlines for conferences in high-performance computing, computer architecture, systems and quantum computing, with live days-left counts.">
+    <meta name="author" content="Marati Bhaskar">
+    <title>Conference Deadlines - Marati Bhaskar</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav id="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="nav-brand">Marati Bhaskar</a>
+            <ul class="nav-menu">
+                <li><a href="index.html#home" class="nav-link">About</a></li>
+                <li><a href="index.html#research" class="nav-link">Research</a></li>
+                <li><a href="index.html#awards" class="nav-link">Awards</a></li>
+                <li><a href="index.html#education" class="nav-link">Education</a></li>
+                <li><a href="index.html#contact" class="nav-link">Contact</a></li>
+                <li><a href="deadlines.html" class="nav-link" aria-current="page">Deadlines</a></li>
+            </ul>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Deadlines -->
+    <main class="section deadlines-page">
+        <div class="container">
+            <h1 class="section-title">Conference Deadlines</h1>
+            <p class="dl-intro">
+                Submission deadlines I track for venues in high-performance computing, computer architecture,
+                systems and quantum computing. 
+                <!-- Days left counts down to the first deadline: the
+                abstract, or the paper when there is no separate abstract (shown in grey; hover for details).  -->
+                Venues
+                marked <span class="dl-est">*</span> have dates estimated from the previous edition, so confirm
+                them on the official site.
+            </p>
+
+            <div class="dl-toolbar">
+                <p class="dl-meta" id="dl-meta"></p>
+                <a class="pub-link dl-download" id="dl-download" download>
+                    <i class="fas fa-file-excel"></i> Download Excel
+                </a>
+            </div>
+
+            <table class="dl-table">
+                <caption class="visually-hidden">Conference submission deadlines. Select a venue to show its notes.</caption>
+                <thead>
+                    <tr>
+                        <th scope="col">Venue</th>
+                        <th scope="col">Abstract</th>
+                        <th scope="col">Paper</th>
+                        <th scope="col">Results</th>
+                        <th scope="col">Website</th>
+                        <th scope="col" class="c-days">Days left</th>
+                    </tr>
+                </thead>
+                <tbody id="dl-body"></tbody>
+            </table>
+            <noscript><p class="dl-meta">This table needs JavaScript to show the deadlines.</p></noscript>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 Marati Bhaskar. All rights reserved.</p>
+            <p class="footer-note">Ph.D. Scholar, IIT Tirupati &middot; High-Performance Computing</p>
+        </div>
+    </footer>
+
+    <script src="assets/data/deadlines.js"></script>
+    <script src="deadlines.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

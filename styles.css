@@ -109,12 +109,14 @@ a {
 }
 
 .nav-link:hover,
-.nav-link.active {
+.nav-link.active,
+.nav-link[aria-current="page"] {
     color: var(--primary-color);
 }
 
 .nav-link:hover::after,
-.nav-link.active::after {
+.nav-link.active::after,
+.nav-link[aria-current="page"]::after {
     width: 100%;
 }
 
@@ -712,6 +714,7 @@ a {
     color: var(--text-color);
     margin-bottom: 2.25rem;
     max-width: 680px;
+    text-align: justify;
 }
 
 .contact-info {
@@ -779,6 +782,312 @@ a {
 .footer-note {
     font-size: 0.85rem;
     opacity: 0.7;
+}
+
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+}
+
+/* Deadlines page */
+.section.deadlines-page {
+    padding-top: 8rem;
+}
+
+.dl-intro {
+    max-width: 720px;
+    font-size: 0.97rem;
+    margin-bottom: 2rem;
+    text-align: justify;
+}
+
+.dl-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.75rem 1rem;
+    margin-bottom: 0.9rem;
+}
+
+.dl-meta {
+    font-size: 0.88rem;
+    color: var(--gray);
+}
+
+.dl-download i {
+    color: #2f6b4a;
+    transition: var(--transition);
+}
+
+.dl-download:hover i {
+    color: var(--white);
+}
+
+.dl-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    font-size: 0.9rem;
+    font-variant-numeric: tabular-nums;
+}
+
+.dl-table th,
+.dl-table td {
+    padding: 0.7rem 0.75rem;
+    text-align: left;
+    vertical-align: top;
+    font-weight: 400;
+    border-bottom: 1px solid var(--line);
+}
+
+.dl-table thead th {
+    position: sticky;
+    top: var(--nav-h, 67px);
+    z-index: 2;
+    background: var(--light-bg);
+    border-top: 1px solid var(--line);
+    color: var(--gray);
+    font-size: 0.74rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.dl-table .c-days {
+    text-align: right;
+}
+
+.dl-row {
+    cursor: pointer;
+    transition: background 0.15s ease;
+}
+
+.dl-row:hover,
+.dl-row.is-open,
+.dl-detail td {
+    background: var(--light-bg);
+}
+
+.dl-row > td {
+    white-space: nowrap;
+}
+
+.dl-row > td.is-text {
+    white-space: normal;
+}
+
+.dl-table .c-venue {
+    min-width: 14rem;
+}
+
+.dl-row.is-open > * {
+    border-bottom-color: transparent;
+}
+
+.dl-toggle {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.6rem;
+    padding: 0;
+    background: none;
+    border: 0;
+    font: inherit;
+    font-weight: 500;
+    color: var(--primary-color);
+    text-align: left;
+    cursor: pointer;
+}
+
+.dl-toggle i {
+    flex-shrink: 0;
+    width: 0.6rem;
+    font-size: 0.62rem;
+    color: #9aa3ad;
+    transition: transform 0.2s ease;
+}
+
+.dl-track {
+    display: block;
+    margin-top: 0.1rem;
+    font-size: 0.78rem;
+    font-weight: 400;
+    line-height: 1.4;
+    color: var(--gray);
+}
+
+.dl-row.is-open .dl-toggle i {
+    transform: rotate(90deg);
+}
+
+.dl-toggle:focus-visible {
+    outline: 2px solid var(--secondary-color);
+    outline-offset: 3px;
+    border-radius: 2px;
+}
+
+.dl-table .is-text {
+    color: var(--gray);
+}
+
+.dl-tip {
+    color: #8d97a2;
+    font-style: italic;
+    text-decoration: underline dotted #c3ccd4;
+    text-underline-offset: 3px;
+}
+
+.dl-est {
+    margin-left: 1px;
+    font-size: 0.8em;
+    font-weight: 400;
+    font-style: normal;
+    line-height: 0;
+    vertical-align: super;
+}
+
+.dl-key {
+    margin-left: 0.9rem;
+    white-space: nowrap;
+}
+
+.dl-key .dl-est {
+    margin: 0 0.2rem 0 0;
+}
+
+/* Hover/focus tooltip for anything in the table with a data-tip */
+.dl-table [data-tip] {
+    position: relative;
+    cursor: help;
+}
+
+.dl-table [data-tip]::after {
+    content: attr(data-tip);
+    position: absolute;
+    bottom: calc(100% + 8px);
+    left: 50%;
+    z-index: 3;
+    width: max-content;
+    max-width: 220px;
+    padding: 0.4rem 0.6rem;
+    border-radius: 3px;
+    background: var(--primary-color);
+    box-shadow: 0 4px 14px rgba(28, 39, 51, 0.18);
+    color: var(--white);
+    font-size: 0.78rem;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 1.4;
+    text-align: center;
+    white-space: normal;
+    opacity: 0;
+    pointer-events: none;
+    transform: translate(-50%, 4px);
+    transition: opacity 0.15s ease, transform 0.15s ease;
+}
+
+.dl-table [data-tip]:hover::after,
+.dl-table [data-tip]:focus-visible::after {
+    opacity: 1;
+    transform: translate(-50%, 0);
+}
+
+.dl-tip:focus-visible {
+    outline: 2px solid var(--secondary-color);
+    outline-offset: 2px;
+    border-radius: 2px;
+}
+
+.c-website a {
+    display: inline-block;
+    max-width: 170px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    vertical-align: bottom;
+    color: var(--secondary-color);
+    text-decoration: none;
+}
+
+.c-website a:hover {
+    text-decoration: underline;
+}
+
+.days {
+    display: inline-block;
+    min-width: 4.8rem;
+    padding: 0.1rem 0.55rem;
+    border: 1px solid var(--line);
+    border-radius: 3px;
+    background: var(--white);
+    font-size: 0.85rem;
+    text-align: center;
+    white-space: nowrap;
+}
+
+.days strong {
+    font-weight: 600;
+    color: var(--primary-color);
+}
+
+.days.is-soon,
+.days.is-soon strong {
+    color: #9b3b31;
+}
+
+.days.is-soon {
+    background: #fbf1ef;
+    border-color: #efd6d1;
+}
+
+.days.is-muted {
+    color: var(--gray);
+    background: transparent;
+}
+
+.dl-row.is-passed > *,
+.dl-row.is-passed .dl-toggle,
+.dl-row.is-passed .c-website a {
+    color: #9aa3ad;
+}
+
+.dl-detail td {
+    padding: 0 0.75rem 1.1rem calc(0.75rem + 1.2rem);
+}
+
+.dl-detail-list {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0.35rem 1.1rem;
+    max-width: 780px;
+    font-size: 0.88rem;
+    line-height: 1.6;
+}
+
+.dl-notes {
+    margin: 0;
+    padding-left: 1.05rem;
+}
+
+.dl-notes li + li {
+    margin-top: 0.15rem;
+}
+
+.dl-notes li::marker {
+    color: #9aa3ad;
+}
+
+.dl-detail-list dt {
+    padding-top: 0.12rem;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--gray);
 }
 
 /* Animations */
@@ -886,6 +1195,101 @@ a {
 
     .contact-info {
         grid-template-columns: 1fr;
+    }
+
+    /* Deadlines table becomes one card per venue */
+    .section.deadlines-page {
+        padding-top: 6.5rem;
+    }
+
+    .dl-table,
+    .dl-table tbody {
+        display: block;
+    }
+
+    .dl-table thead {
+        display: none;
+    }
+
+    .dl-row {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        column-gap: 1rem;
+        row-gap: 0.15rem;
+        padding: 0.9rem 0.5rem;
+        border-bottom: 1px solid var(--line);
+    }
+
+    .dl-row.is-open {
+        border-bottom-color: transparent;
+    }
+
+    .dl-row > th,
+    .dl-row > td {
+        padding: 0;
+        border-bottom: 0;
+        white-space: normal;
+    }
+
+    .dl-row > .c-venue {
+        grid-row: 1;
+        grid-column: 1;
+        margin-bottom: 0.35rem;
+    }
+
+    .dl-row > .c-days {
+        grid-row: 1;
+        grid-column: 2;
+    }
+
+    .dl-key {
+        display: block;
+        margin: 0.2rem 0 0;
+    }
+
+    .dl-row > td:not(.c-days) {
+        grid-column: 1 / -1;
+        display: flex;
+        gap: 0.75rem;
+        min-width: 0;
+        font-size: 0.88rem;
+    }
+
+    .dl-row > td:not(.c-days)::before {
+        content: attr(data-label);
+        flex: 0 0 4.6rem;
+        padding-top: 0.15rem;
+        font-size: 0.7rem;
+        font-style: normal;
+        font-weight: 600;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+        color: #9aa3ad;
+    }
+
+    .c-website a {
+        min-width: 0;
+        max-width: 100%;
+    }
+
+    .dl-detail:not([hidden]) {
+        display: block;
+        border-bottom: 1px solid var(--line);
+    }
+
+    .dl-detail td {
+        display: block;
+        padding: 0 0.5rem 1rem;
+        border-bottom: 0;
+    }
+
+    .dl-detail-list {
+        grid-template-columns: 1fr;
+        gap: 0.1rem;
+    }
+
+    .dl-detail-list dd {
+        margin-bottom: 0.5rem;
     }
 }
 

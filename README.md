@@ -37,16 +37,46 @@ This is a personal website for Marati Bhaskar, PhD Scholar in Computer Science &
 ```
 website/
 ├── index.html                          # Main HTML file
+├── deadlines.html                      # Conference deadlines page
 ├── styles.css                          # CSS styling
 ├── script.js                           # JavaScript functionality
+├── deadlines.js                        # Deadlines table, days-left counts
 ├── assets/
 │   ├── images/
 │   │   └── cs24d001-1-980x843.jpg      # Profile photograph (opening section)
+│   ├── data/
+│   │   └── deadlines.js                # Generated from the spreadsheet below
 │   └── docs/
 │       ├── BFS_Presentation.pdf        # Presentation linked from Publications
-│       └── SAKTHI_Presentation.pdf     # Presentation linked from Publications
+│       ├── SAKTHI_Presentation.pdf     # Presentation linked from Publications
+│       └── conference_deadlines_2026-27.xlsx  # Deadlines source + download
+├── tools/
+│   └── build_deadlines.py              # Spreadsheet -> assets/data/deadlines.js
 └── README.md                           # This file
 ```
+
+### Updating the conference deadlines
+
+`deadlines.html` shows the venue, abstract, paper, results and website
+columns of the spreadsheet, a days-left count computed in the visitor's
+browser, and the notes/status when a row is clicked. The "Download Excel"
+button serves the spreadsheet itself. After editing or replacing the
+spreadsheet, regenerate the page data (standard-library Python only):
+
+```bash
+python3 tools/build_deadlines.py assets/docs/conference_deadlines_2026-27.xlsx
+```
+
+Columns are matched by their header text (Venue, Abstract, Paper, Results,
+Website, Status, Notes), and italic abstract cells are treated as "no
+separate abstract deadline" (greyed, with a hover note, on the page). Rows
+whose Status contains "Estimated" get a small * after the venue name. A
+track or submission type goes on a second line of the Venue cell (Alt+Enter
+in Excel), e.g. `SIAM ACDA` / `Poster`; the page shows it in small grey text.
+In the Notes column put each bullet on its own line in the cell; the first
+bullet gives the edition and round, e.g.
+`• Edition: HOST 2027 – Winter cycle`. If you rename the file, pass the new
+path; the download button follows it automatically.
 
 ## 🔧 Local Development
 
